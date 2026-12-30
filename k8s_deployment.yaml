@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: life-predictor
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: predictor
+  template:
+    spec:
+      containers:
+      - name: predictor
+        image: life-predictor:latest
+        ports:
+        - containerPort: 8080
